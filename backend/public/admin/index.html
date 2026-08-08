@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Shahd Khaled Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- ===================== LOGIN VIEW ===================== -->
+    <div id="login-view" class="login-view">
+        <div class="login-card">
+            <h1 class="login-logo">Shahd<span>.</span> Admin</h1>
+            <p class="login-sub">Sign in to manage contact messages</p>
+
+            <form id="login-form" autocomplete="off">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="admin" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+                <p id="login-error" class="error-msg" hidden></p>
+
+                <button type="submit" id="login-btn">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== DASHBOARD VIEW ===================== -->
+    <div id="dashboard-view" class="dashboard-view" hidden>
+
+        <header class="dash-header">
+            <h2>Shahd<span>.</span> <small>Admin Dashboard</small></h2>
+            <div class="dash-user">
+                <span id="admin-name">admin</span>
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <main class="dash-main">
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3 id="total-messages">0</h3>
+                    <p>Total Messages</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="this-page-count">0</h3>
+                    <p>On This Page</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="page-info">1 / 1</h3>
+                    <p>Page</p>
+                </div>
+            </div>
+
+            <section class="table-card">
+                <div class="table-header">
+                    <h3>Contact Messages</h3>
+                    <button id="refresh-btn" class="btn-refresh">Refresh</button>
+                </div>
+
+                <div id="loading" class="loading" hidden>Loading messages...</div>
+
+                <div id="error-banner" class="error-banner" hidden></div>
+
+                <div class="table-wrap">
+                    <table id="messages-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Received</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-body"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state" class="empty-state" hidden>
+                    <p>No messages yet. Submissions from the contact form will appear here.</p>
+                </div>
+
+                <div class="pagination">
+                    <button id="prev-btn" class="btn-page">‹ Prev</button>
+                    <span id="page-label">Page 1 of 1</span>
+                    <button id="next-btn" class="btn-page">Next ›</button>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="dash-footer">
+            <p>© 2026 Shahd Khaled Ahmed Omar · Portfolio Admin</p>
+        </footer>
+
+    </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
